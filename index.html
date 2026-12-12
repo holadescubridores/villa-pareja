@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>365 Días Contigo</title>
+  <meta name="theme-color" content="#0b0f19" />
+  <title>La Villa: 365 Días Contigo</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #f4f5f7;
-      --surface: #ffffff;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-700: #334155;
-      --slate-500: #64748b;
-      --slate-200: #e2e8f0;
-      --emerald-600: #059669;
-      --emerald-50: #ecfdf5;
-      --amber-500: #d97706;
-      --amber-100: #fef3c7;
-      --amber-50: #fffbeb;
-      --radius: 20px;
+      --bg: #0b0f19;
+      --surface: #131929;
+      --surface-elevated: #1c2438;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
+      --gold-glow: rgba(245, 158, 11, 0.25);
+      --coral: #f43f5e;
+      --coral-glow: rgba(244, 63, 94, 0.28);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --radius: 22px;
     }
 
     * {
@@ -33,18 +34,48 @@
 
     body {
       background: var(--bg);
-      color: var(--slate-900);
-      padding-bottom: 92px;
+      color: var(--text-main);
+      padding-bottom: 94px;
     }
 
-    /* CABECERA SOBRIA Y PORTADA PERSONALIZABLE */
+    /* CABECERA ESTILO PLATÓ / VILLA NOCTURNA */
     header {
-      background: linear-gradient(160deg, var(--slate-900) 0%, var(--slate-800) 100%);
-      color: #f8fafc;
-      padding: 18px 18px 24px;
+      background: radial-gradient(circle at top right, #2a1736 0%, #131929 55%, #0b0f19 100%);
+      padding: 18px 18px 22px;
+      border-bottom: 1px solid var(--border-subtle);
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .reality-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--coral);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--coral);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
     }
 
     .top-bar {
@@ -55,35 +86,38 @@
     }
 
     .top-bar h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.28rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .header-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
     }
 
     .pill-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 6px 11px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
       border-radius: 20px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    /* Marco para foto de pareja */
+    /* MARCO FOTO CONCURSANTES / PAREJA */
     .foto-pareja-card {
       position: relative;
-      height: 155px;
+      height: 162px;
       border-radius: 18px;
       overflow: hidden;
-      background: linear-gradient(135deg, #334155, #1e293b);
-      border: 1px dashed rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #1e253a, #111625);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -99,18 +133,28 @@
       display: none;
     }
 
-    .foto-pareja-card.con-foto img {
-      display: block;
-    }
+    .foto-pareja-card.con-foto img { display: block; }
+    .foto-pareja-card.con-foto .foto-placeholder { display: none; }
 
-    .foto-pareja-card.con-foto .foto-placeholder {
-      display: none;
+    .foto-sello-cam {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 15, 25, 0.72);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fde68a;
     }
 
     .foto-placeholder {
       text-align: center;
       padding: 12px;
-      color: #cbd5e1;
+      color: var(--text-muted);
     }
 
     .foto-placeholder span {
@@ -124,18 +168,20 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(transparent, rgba(15, 23, 42, 0.85));
-      padding: 16px 12px 8px;
+      background: linear-gradient(transparent, rgba(11, 15, 25, 0.92));
+      padding: 18px 12px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       color: #f8fafc;
     }
 
-    /* Contador limpio */
+    /* PANEL DE CEREMONIA / PROGRESO */
     .progreso-panel {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 10px 14px;
     }
@@ -143,21 +189,22 @@
     .progreso-texto {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       margin-bottom: 6px;
+      color: #fde68a;
     }
 
     .barra-bg {
       height: 7px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 10px;
       overflow: hidden;
     }
 
     .barra-fill {
       height: 100%;
-      background: #10b981;
+      background: linear-gradient(90deg, var(--coral), var(--gold));
       width: 0%;
       transition: width 0.4s ease;
     }
@@ -172,40 +219,50 @@
     .vista.activa { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Selector de Meses */
-    .meses-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
+    /* SELECTOR DE 2 MESES (ACTUAL Y SIGUIENTE) */
+    .meses-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .meses-scroll::-webkit-scrollbar { display: none; }
 
-    .mes-chip {
-      flex: 0 0 auto;
-      padding: 8px 14px;
-      border-radius: 14px;
+    .mes-tab {
+      padding: 11px 12px;
+      border-radius: 16px;
       background: var(--surface);
-      border: 1px solid var(--slate-200);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--slate-700);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
-    }
-    .mes-chip.activo {
-      background: var(--slate-900);
-      color: #ffffff;
-      border-color: var(--slate-900);
+      text-align: center;
+      transition: all 0.2s;
     }
 
-    /* Calendario Real Lunes-Domingo */
+    .mes-tab small {
+      display: block;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.75;
+      margin-bottom: 2px;
+    }
+
+    .mes-tab.activo {
+      background: linear-gradient(135deg, #271a38, #1c2438);
+      border-color: var(--gold);
+      color: #ffffff;
+      box-shadow: 0 4px 16px var(--gold-glow);
+    }
+
+    /* CALENDARIO DE GALAS Y CITAS */
     .calendario-card {
       background: var(--surface);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
 
     .cabecera-mes {
@@ -215,13 +272,18 @@
       margin-bottom: 12px;
     }
 
+    .cabecera-mes h3 {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
     .dias-semana {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      color: var(--slate-500);
+      color: var(--text-muted);
       margin-bottom: 8px;
     }
 
@@ -234,16 +296,16 @@
     .celda {
       aspect-ratio: 1;
       border-radius: 12px;
-      background: #f8fafc;
-      border: 1.5px solid var(--slate-200);
+      background: var(--surface-elevated);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
+      color: var(--text-main);
       cursor: pointer;
-      position: relative;
     }
 
     .celda.vacia {
@@ -253,21 +315,22 @@
     }
 
     .celda.completado {
-      background: var(--emerald-50);
-      border-color: #6ee7b7;
-      color: var(--emerald-600);
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
     }
 
     .celda.hoy {
-      background: var(--amber-50);
-      border: 2px solid var(--amber-500);
-      color: var(--slate-900);
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.2);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.22), rgba(244, 63, 94, 0.22));
+      border: 2px solid var(--gold);
+      color: #fde68a;
+      box-shadow: 0 0 14px var(--gold-glow);
     }
 
     .celda.bloqueado {
-      background: #f1f5f9;
-      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.02);
+      border-color: rgba(255, 255, 255, 0.04);
+      color: #475569;
       cursor: not-allowed;
     }
 
@@ -276,17 +339,17 @@
       margin-top: 1px;
     }
 
-    /* Botón Proponer Reto */
+    /* BOTÓN GIRO DE GUIÓN / PROPONER RETO */
     .btn-proponer-banner {
       width: 100%;
       margin-top: 14px;
       padding: 14px;
       border-radius: 16px;
-      border: 1.5px dashed var(--amber-500);
-      background: var(--amber-50);
-      color: #92400e;
+      border: 1.5px dashed var(--gold);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fde68a;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -294,13 +357,13 @@
       gap: 8px;
     }
 
-    /* DETALLE DE DÍA (SOBRE + CUPÓN PROTAGONISTA) */
+    /* VISTA DETALLE DE CITA / GALA */
     .volver-btn {
       background: none;
       border: none;
-      color: var(--slate-700);
+      color: #fde68a;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-bottom: 12px;
       cursor: pointer;
       display: inline-flex;
@@ -309,28 +372,31 @@
     }
 
     .sobre-cerrado {
-      background: linear-gradient(145deg, #1e293b, #0f172a);
+      background: linear-gradient(145deg, #271a38, #131929);
+      border: 1.5px solid var(--gold);
       color: white;
       border-radius: 24px;
       padding: 46px 24px;
       text-align: center;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
 
     .tarjeta-abierta {
       background: var(--surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .badge-tipo {
       display: inline-block;
-      background: #e2e8f0;
-      color: var(--slate-800);
-      font-size: 0.75rem;
-      font-weight: 700;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      font-size: 0.74rem;
+      font-weight: 800;
       padding: 5px 12px;
       border-radius: 20px;
       margin-bottom: 10px;
@@ -339,26 +405,25 @@
     .tarjeta-abierta h2 {
       font-size: 1.32rem;
       margin-bottom: 14px;
-      color: var(--slate-900);
+      color: var(--text-main);
     }
 
-    /* CUPÓN DE INICIO PROTAGONISTA (TICKET GRANDE) */
+    /* CUPÓN / SOBRE DORADO PROTAGONISTA */
     .cupon-ticket {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 2.5px dashed #d97706;
+      background: linear-gradient(135deg, #291d12 0%, #3b2714 100%);
+      border: 2.5px dashed var(--gold);
       border-radius: 18px;
       padding: 18px 16px;
       margin-bottom: 16px;
-      position: relative;
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.14);
+      box-shadow: 0 6px 20px var(--gold-glow);
     }
 
     .cupon-header {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #b45309;
+      letter-spacing: 0.08em;
+      color: #fbbf24;
       margin-bottom: 6px;
       display: flex;
       align-items: center;
@@ -369,20 +434,20 @@
       font-size: 1.24rem;
       font-weight: 800;
       line-height: 1.32;
-      color: #78350f;
+      color: #fef3c7;
     }
 
     .descripcion-dia {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.58;
-      color: var(--slate-700);
+      color: #cbd5e1;
       margin-bottom: 18px;
     }
 
-    /* Caja de Recuerdo + Foto */
+    /* CAJA CONFESIONARIO + FOTO */
     .recuerdo-box {
-      background: #f8fafc;
-      border: 1px solid var(--slate-200);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 14px;
@@ -392,25 +457,25 @@
       display: block;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--slate-800);
+      color: #fde68a;
       margin-bottom: 8px;
     }
 
     textarea, input[type="text"], select {
       width: 100%;
-      border: 1px solid #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 0.9rem;
-      background: white;
-      color: var(--slate-900);
+      background: #0b0f19;
+      color: var(--text-main);
       outline: none;
     }
 
     .foto-dia-preview {
       margin-top: 10px;
       border-radius: 12px;
-      max-height: 200px;
+      max-height: 210px;
       width: 100%;
       object-fit: cover;
       display: none;
@@ -418,9 +483,9 @@
 
     .btn-foto-subir {
       margin-top: 10px;
-      background: white;
-      border: 1px solid #cbd5e1;
-      color: var(--slate-800);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
       padding: 9px 12px;
       border-radius: 10px;
       font-size: 0.82rem;
@@ -436,20 +501,20 @@
       padding: 15px;
       border: none;
       border-radius: 14px;
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 0.96rem;
+      font-weight: 800;
       cursor: pointer;
     }
-    .btn-slate { background: var(--slate-900); color: white; }
-    .btn-verde { background: var(--emerald-600); color: white; }
+    .btn-gala { background: linear-gradient(90deg, var(--coral), #e11d48); color: white; box-shadow: 0 6px 18px var(--coral-glow); }
+    .btn-verde { background: var(--emerald); color: #064e3b; }
 
-    /* Álbum de Recuerdos */
+    /* CONFESIONARIO / ÁLBUM */
     .album-item {
       background: var(--surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
     }
     .album-item img {
       width: 100%;
@@ -459,11 +524,11 @@
       margin-top: 10px;
     }
 
-    /* Modal Proponer Reto */
+    /* MODAL GIRO DE GUIÓN */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -471,7 +536,8 @@
     }
     .modal-bg.abierto { display: flex; }
     .modal-sheet {
-      background: white;
+      background: var(--surface);
+      border-top: 1px solid var(--gold);
       width: 100%;
       max-width: 520px;
       border-top-left-radius: 26px;
@@ -479,12 +545,12 @@
       padding: 22px 18px 28px;
     }
 
-    /* Navegación Inferior */
+    /* NAVEGACIÓN INFERIOR */
     nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--slate-200);
+      background: #101524;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-around;
       padding: 10px 0 14px;
@@ -497,46 +563,51 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--slate-500);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
       cursor: pointer;
     }
-    .nav-item.activo { color: var(--slate-900); }
+    .nav-item.activo { color: var(--gold); }
     .nav-item span { font-size: 1.3rem; }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="top-bar">
-      <h1>365 Días Contigo</h1>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="reality-tag"><span class="live-dot"></span> TEMPORADA 26/27 · VILLA DE PAREJA</div>
       <div class="header-actions">
         <button class="pill-btn" id="btn-modo" onclick="alternarModo()">🔒 Modo Real</button>
-        <button class="pill-btn" onclick="exportarCopia()" title="Guardar copia de seguridad">🔄 Copia</button>
+        <button class="pill-btn" onclick="exportarCopia()" title="Guardar copia del confesionario">🔄 Copia</button>
       </div>
     </div>
 
-    <!-- Foto de pareja personalizable -->
+    <div class="top-bar">
+      <h1>La Villa: 365 Días Contigo</h1>
+    </div>
+
+    <!-- Foto de pareja estilo concursantes -->
     <div class="foto-pareja-card" id="marco-portada" onclick="document.getElementById('input-portada').click()">
+      <span class="foto-sello-cam">🎥 CAM 01 · PAREJA TITULAR</span>
       <img id="img-portada" alt="Nuestra foto" />
       <div class="foto-placeholder">
         <span>📸</span>
-        <strong>Toca para poner vuestra foto favorita</strong>
-        <div style="font-size:0.75rem; opacity:0.8;">Haz esta app 100% vuestra</div>
+        <strong style="color:#f8fafc;">Toca para subir vuestra foto oficial de pareja</strong>
+        <div style="font-size:0.74rem;">Personaliza la portada de vuestra edición</div>
       </div>
       <div class="foto-caption-bar">
-        <span id="texto-portada">Nuestra aventura · Empezamos el 17 Dic</span>
+        <span id="texto-portada">Pareja Oficial · Gala de estreno: 17 Dic</span>
         <span onclick="event.stopPropagation(); editarPiePortada()">✏️</span>
       </div>
     </div>
     <input type="file" id="input-portada" accept="image/*" style="display:none" onchange="subirFotoPortada(event)" />
 
-    <!-- Contador de Retos Completados -->
+    <!-- Marcador de Pruebas / Ceremonia -->
     <div class="progreso-panel">
       <div class="progreso-texto">
-        <span>Retos completados</span>
-        <span id="texto-contador">16 / 31</span>
+        <span>🔥 Pruebas de pareja superadas</span>
+        <span id="texto-contador">16 / 31 (Dic)</span>
       </div>
       <div class="barra-bg">
         <div class="barra-fill" id="barra-progreso"></div>
@@ -545,14 +616,14 @@
   </header>
 
   <main>
-    <!-- VISTA 1: CALENDARIO PRINCIPAL -->
+    <!-- VISTA 1: CALENDARIO DE GALAS (SOLO MES ACTUAL Y SIGUIENTE) -->
     <section id="vista-calendario" class="vista activa">
-      <div class="meses-scroll" id="lista-meses"></div>
+      <div class="meses-dual" id="lista-meses"></div>
 
       <div class="calendario-card">
         <div class="cabecera-mes">
           <h3 id="titulo-mes-actual">Diciembre 2026</h3>
-          <span style="font-size:0.78rem; color:var(--slate-500);">Inicio: 17 Dic</span>
+          <span style="font-size:0.75rem; color:#fde68a; font-weight:700;">Estreno: 17 Dic</span>
         </div>
 
         <div class="dias-semana">
@@ -563,207 +634,221 @@
       </div>
 
       <button class="btn-proponer-banner" onclick="abrirModalProponer()">
-        ➕ Proponer un reto o pregunta al otro
+        🎬 Proponer giro de guion o pregunta espejo al otro
       </button>
     </section>
 
-    <!-- VISTA 2: DETALLE DEL DÍA -->
+    <!-- VISTA 2: SOBRE DE LA CITA / PRUEBA DEL DÍA -->
     <section id="vista-detalle" class="vista">
-      <button class="volver-btn" onclick="volverACalendario()">← Volver al calendario</button>
+      <button class="volver-btn" onclick="volverACalendario()">← Volver a la parrilla de galas</button>
       <div id="contenedor-detalle"></div>
     </section>
 
-    <!-- VISTA 3: ÁLBUM DE RECUERDOS Y RETOS PROPUESTOS -->
+    <!-- VISTA 3: CONFESIONARIO Y ÁLBUM -->
     <section id="vista-album" class="vista">
-      <h3 style="margin-bottom:4px;">Álbum de Recuerdos</h3>
-      <p style="font-size:0.83rem; color:var(--slate-500); margin-bottom:14px;">Vuestras fotos, respuestas espejo y retos creados juntos.</p>
+      <h3 style="margin-bottom:4px;">🎙️ Confesionario & Álbum</h3>
+      <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">Vuestras confesiones, respuestas espejo, fotos y giros de guion.</p>
       <div id="contenedor-album"></div>
     </section>
   </main>
 
-  <!-- MODAL PARA PROPONER RETO O PREGUNTA -->
+  <!-- MODAL GIRO DE GUIÓN -->
   <div class="modal-bg" id="modal-proponer" onclick="cerrarModalProponer(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 style="margin-bottom:12px;">Proponer reto o pregunta</h3>
+      <h3 style="margin-bottom:12px; color:#fde68a;">🎬 Nuevo giro de guion en la Villa</h3>
       <div style="margin-bottom:10px;">
-        <label style="font-size:0.8rem; font-weight:700;">Tipo</label>
+        <label style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Tipo de dinámica</label>
         <select id="prop-tipo">
-          <option value="⏱️ Micro-reto 60s">⏱️ Micro-reto de 60 segundos</option>
+          <option value="⏱️ Prueba Exprés 60s">⏱️ Prueba Exprés de 60 segundos</option>
           <option value="🪞 Pregunta Espejo">🪞 Pregunta Espejo (¿Qué diría el otro?)</option>
-          <option value="🎫 Cupón Sorpresa">🎫 Cupón canjeable</option>
+          <option value="🎫 Sobre Dorado / Cupón">🎫 Sobre Dorado (Cupón canjeable)</option>
         </select>
       </div>
       <div style="margin-bottom:10px;">
-        <label style="font-size:0.8rem; font-weight:700;">Cupón o Título corto</label>
-        <input type="text" id="prop-titulo" placeholder="Ej. Vale por un café juntos hoy..." />
+        <label style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Título del Sobre Dorado</label>
+        <input type="text" id="prop-titulo" placeholder="Ej. Vale por elegir peli y cena hoy..." />
       </div>
       <div style="margin-bottom:14px;">
-        <label style="font-size:0.8rem; font-weight:700;">Detalle del reto o pregunta</label>
-        <textarea id="prop-texto" rows="3" placeholder="Escribe aquí el reto o la pregunta..."></textarea>
+        <label style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Instrucciones de la prueba o pregunta</label>
+        <textarea id="prop-texto" rows="3" placeholder="Escribe aquí el reto o pregunta para tu pareja..."></textarea>
       </div>
-      <button class="btn-accion btn-slate" onclick="guardarPropuesta(true)" style="margin-bottom:8px;">
-        📲 Guardar y enviar por WhatsApp
+      <button class="btn-accion btn-gala" onclick="guardarPropuesta(true)" style="margin-bottom:8px;">
+        📲 Guardar y lanzar por WhatsApp
       </button>
-      <button class="btn-accion" style="background:#e2e8f0; color:var(--slate-800);" onclick="guardarPropuesta(false)">
-        Guardar solo en la app
+      <button class="btn-accion" style="background:rgba(255,255,255,0.08); color:var(--text-main);" onclick="guardarPropuesta(false)">
+        Guardar solo en el Confesionario
       </button>
     </div>
   </div>
 
   <nav>
-    <button class="nav-item activo" id="nav-cal" onclick="cambiarPestana('calendario')"><span>📅</span>Calendario</button>
-    <button class="nav-item" id="nav-alb" onclick="cambiarPestana('album')"><span>📸</span>Álbum & Retos</button>
+    <button class="nav-item activo" id="nav-cal" onclick="cambiarPestana('calendario')"><span>🔥</span>La Villa (Galas)</button>
+    <button class="nav-item" id="nav-alb" onclick="cambiarPestana('album')"><span>🎙️</span>Confesionario</button>
   </nav>
 
   <script>
-    // CONFIGURACIÓN PRINCIPAL
-    // Cambia modoDemo a true si quieres abrir cualquier día futuro para probar
+    // CONFIGURACIÓN DE TEMPORADA
     const CONFIG = {
-      modoDemo: false,
-      diaArranque: 17 // Diciembre 2026: días 1 al 16 ya completados
+      modoDemo: false, // Ponlo en 'true' si quieres abrir días futuros para probar
+      diaArranque: 17  // Diciembre 2026: días 1 al 16 superados; estreno oficial el 17
     };
 
-    const MESES = [
-      { id: 11, nombre: "Dic 2026", titulo: "Diciembre 2026", anio: 2026, mesIndex: 11, dias: 31 },
-      { id: 0, nombre: "Ene", titulo: "Enero 2027", anio: 2027, mesIndex: 0, dias: 31 },
-      { id: 1, nombre: "Feb", titulo: "Febrero 2027", anio: 2027, mesIndex: 1, dias: 28 },
-      { id: 2, nombre: "Mar", titulo: "Marzo 2027", anio: 2027, mesIndex: 2, dias: 31 },
-      { id: 3, nombre: "Abr", titulo: "Abril 2027", anio: 2027, mesIndex: 3, dias: 30 },
-      { id: 4, nombre: "May", titulo: "Mayo 2027", anio: 2027, mesIndex: 4, dias: 31 },
-      { id: 5, nombre: "Jun", titulo: "Junio 2027", anio: 2027, mesIndex: 5, dias: 30 },
-      { id: 6, nombre: "Jul", titulo: "Julio 2027", anio: 2027, mesIndex: 6, dias: 31 },
-      { id: 7, nombre: "Ago", titulo: "Agosto 2027", anio: 2027, mesIndex: 7, dias: 31 },
-      { id: 8, nombre: "Sep", titulo: "Septiembre 2027", anio: 2027, mesIndex: 8, dias: 30 },
-      { id: 9, nombre: "Oct", titulo: "Octubre 2027", anio: 2027, mesIndex: 9, dias: 31 },
-      { id: 10, nombre: "Nov", titulo: "Noviembre 2027", anio: 2027, mesIndex: 10, dias: 30 }
+    // SOLO 2 MESES EN PANTALLA: EL ACTUAL Y EL SIGUIENTE
+    const MESES_ACTIVOS = [
+      { id: 11, etiqueta: "Mes Actual", nombre: "Diciembre 2026", anio: 2026, mesIndex: 11, dias: 31 },
+      { id: 0, etiqueta: "Próximo Mes", nombre: "Enero 2027", anio: 2027, mesIndex: 0, dias: 31 }
     ];
 
-    // CONTENIDO DE DICIEMBRE (Días 17 al 31 listos; del 1 al 16 marcados como completados)
+    // GUION DE GALAS DE DICIEMBRE (17 AL 31)
     const RETOS_DICIEMBRE = {
       17: {
-        tipo: "✨ Día 17 · Arranque Oficial",
-        titulo: "Empieza nuestro calendario",
-        cupon: "🎫 VALE POR UN ABRAZO LARGO SIN PRISAS Y EL PRIMER DESEO DE NUESTRO AÑO",
-        texto: "Hoy abrimos oficialmente nuestro calendario compartido. Cada ventana es una excusa para parar un minuto, reírnos o recordar por qué hacemos tan buen equipo.",
+        tipo: "🎬 Gala 1 · Estreno Oficial",
+        titulo: "Bienvenidos a La Villa",
+        cupon: "🎫 SOBRE DORADO: VALE POR UN ABRAZO LARGO SIN PRISAS Y EL PRIMER DESEO DE TEMPORADA",
+        texto: "Arranca oficialmente nuestra edición de pareja. Cada día tendréis un sobre con una prueba rápida, una pregunta de confesionario o un privilegio canjeable. ¿Listos para superar la temporada sin nominaciones?",
         espejo: false
       },
       18: {
-        tipo: "⏱️ Micro-reto 60s",
-        titulo: "Audio express de viernes",
-        cupon: "⏱️ RETO DE 60 SEGUNDOS: NOTA DE VOZ CON LO MEJOR DE TU SEMANA",
-        texto: "Tienes un minuto para mandarme un audio contándome qué ha sido lo más divertido o curioso que te ha pasado esta semana.",
+        tipo: "⏱️ Prueba Exprés 60s",
+        titulo: "Confesionario de viernes",
+        cupon: "⏱️ PRUEBA DE 60 SEGUNDOS: AUDIO CON LO MEJOR DE TU SEMANA",
+        texto: "La organización os da 1 minuto: mándame una nota de voz contándome qué ha sido lo más divertido o surrealista que te ha pasado esta semana.",
         espejo: false
       },
       19: {
         tipo: "🪞 Pregunta Espejo",
-        titulo: "¿Qué diría el otro?",
+        titulo: "Conexión en La Villa",
         cupon: "🪞 PREGUNTA ESPEJO: ¿QUÉ DESTINO ELEGIRÍA YO PARA ESCAPARNOS MAÑANA MISMO?",
-        texto: "Escribe aquí qué destino crees que diría yo sin pensarlo dos veces si tuviéramos maletas listas en la puerta. Esta noche comprobamos si aciertas.",
+        texto: "Entra al confesionario y escribe qué destino crees que diría yo sin dudar si tuviéramos maletas listas en la puerta. Esta noche comprobamos si hay sintonía.",
         espejo: true
       },
       20: {
-        tipo: "🎫 Cupón Canjeable",
+        tipo: "🎫 Privilegio VIP",
         titulo: "Comodín de Cena",
-        cupon: "🎫 VALE POR ELEGIR LA CENA DE HOY SIN DEBATE ALGUNO",
-        texto: "Tú mandas en el menú de hoy: casero, restaurante o pedido a domicilio. Yo me encargo de todo.",
+        cupon: "🎫 VALE POR ELEGIR EL MENÚ DE HOY SIN VOTACIÓN NI DEBATE",
+        texto: "Has ganado el privilegio de la semana: hoy decides tú qué cenamos (casero, fuera o a domicilio) y yo me encargo de toda la logística.",
         espejo: false
       },
       21: {
-        tipo: "⏱️ Micro-reto 60s",
-        titulo: "Selfie real sin filtros",
-        cupon: "📸 RETO 60S: FOTO TAL CUAL ESTÉS AHORA MISMO",
-        texto: "Prohibido repetir la toma o poner filtros. Mándame una foto espontánea de este momento del día.",
+        tipo: "⏱️ Prueba Exprés 60s",
+        titulo: "Cámara en directo",
+        cupon: "📸 PRUEBA 60S: SELFIE SIN FILTROS TAL CUAL ESTÉS AHORA MISMO",
+        texto: "Prohibido repetir toma o usar filtros. Mándame una foto real de este instante para el archivo del programa.",
         espejo: false
       },
       22: {
         tipo: "🪞 Pregunta Espejo",
-        titulo: "Nuestro mejor recuerdo",
-        cupon: "🪞 PREGUNTA ESPEJO: ¿CUÁL DIRÍA YO QUE ES NUESTRO MEJOR RECUERDO JUNTOS?",
-        texto: "Anota cuál crees que es ese momento concreto que siempre me saca una sonrisa cuando me preguntan por nosotros.",
+        titulo: "Archivo de pareja",
+        cupon: "🪞 PREGUNTA ESPEJO: ¿CUÁL DIRÍA YO QUE ES NUESTRO MEJOR MOMENTO JUNTOS?",
+        texto: "Anota en el confesionario ese recuerdo concreto que sabes que siempre me saca una sonrisa cuando hablamos de nosotros.",
         espejo: true
       },
       23: {
-        tipo: "🎫 Cupón Canjeable",
-        titulo: "Masaje relajante",
+        tipo: "🎫 Privilegio VIP",
+        titulo: "Sesión Spa en la Villa",
         cupon: "🎫 VALE POR 20 MINUTOS DE MASAJE DE ESPALDA O CUELLO",
-        texto: "Canjeable esta misma noche con música tranquila y cero pantallas.",
+        texto: "Canjeable esta misma noche con música tranquila y teléfonos en modo avión.",
         espejo: false
       },
       24: {
-        tipo: "🎄 Nochebuena",
-        titulo: "Brindis por nosotros",
-        cupon: "🥂 VALE POR UN BRINDIS ESPECIAL Y UNA FOTO JUNTOS ESTA NOCHE",
-        texto: "En medio de las comidas y las prisas de estas fechas, hagamos una pausa de dos minutos solo para nosotros y guardemos una foto en el álbum.",
+        tipo: "🎄 Gala Especial Nochebuena",
+        titulo: "Brindis de concursantes",
+        cupon: "🥂 SOBRE DORADO: BRINDIS PRIVADO Y FOTO OFICIAL DE NOCHEBUENA",
+        texto: "En mitad del ruido de las fiestas, robemos dos minutos solo para nosotros y subamos una foto al confesionario.",
         espejo: false
       },
       25: {
-        tipo: "🎁 Navidad",
-        titulo: "Mi mejor regalo",
-        cupon: "🎁 CUPÓN NAVIDEÑO: TÚ ELIGES EL PLAN DE SOBREMESA O PELI DE HOY",
-        texto: "No hace falta envolverlo con papel: compartir otro año contigo sigue siendo mi parte favorita de estas fiestas.",
+        tipo: "🎁 Gala de Navidad",
+        titulo: "El premio gordo",
+        cupon: "🎁 PRIVILEGIO NAVIDEÑO: TÚ ELIGES EL PLAN DE SOBREMESA O PELI DE HOY",
+        texto: "Sin necesidad de envoltorio: compartir otro año contigo sigue siendo el mejor premio de esta edición.",
         espejo: false
       },
       26: {
-        tipo: "⏱️ Micro-reto 60s",
-        titulo: "Nuestra banda sonora",
-        cupon: "🎵 RETO 60S: ENVÍAME UNA CANCIÓN QUE TE RECUERDE A NOSOTROS",
-        texto: "Solo tardas 30 segundos: mándame el enlace de esa canción que te pone de buen humor o te lleva directo a un viaje nuestro.",
+        tipo: "⏱️ Prueba Exprés 60s",
+        titulo: "Sintonía musical",
+        cupon: "🎵 PRUEBA 60S: ENVÍAME UNA CANCIÓN QUE SEA NUESTRA BANDA SONORA",
+        texto: "Solo tienes 30 segundos para mandarme el enlace de esa canción que te lleva directo a un momento nuestro.",
         espejo: false
       },
       27: {
         tipo: "🪞 Pregunta Espejo",
-        titulo: "Manías confesables",
+        titulo: "Secretos de convivencia",
         cupon: "🪞 PREGUNTA ESPEJO: ¿QUÉ PEQUEÑA MANÍA MÍA TE HACE MÁS GRACIA?",
-        texto: "Escribe esa costumbre mía que ya tienes totalmente calada y luego comparamos versiones.",
+        texto: "Confiesa esa costumbre mía que ya tienes totalmente fichada y luego comparamos versiones.",
         espejo: true
       },
       28: {
-        tipo: "😄 Día de los Inocentes",
-        titulo: "Reto sorpresa",
+        tipo: "🎭 Giro de Guion",
+        titulo: "Inmunidad doméstica",
         cupon: "🎭 VALE POR LIBRARTE HOY DE LA TAREA DE CASA QUE MENOS TE APETEZCA",
-        texto: "No es una inocentada: hoy eliges qué tarea te saltas y la hago yo encantado.",
+        texto: "Giro inesperado de la organización: hoy tienes inmunidad y me encargo yo de esa tarea.",
         espejo: false
       },
       29: {
-        tipo: "⏱️ Micro-reto 60s",
-        titulo: "En tres palabras",
-        cupon: "✍️ RETO 60S: RESUME NUESTRO AÑO EN EXACTAMENTE 3 PALABRAS",
-        texto: "Ni dos, ni cuatro. Escríbelas aquí abajo y mándamelas por mensaje.",
+        tipo: "⏱️ Prueba Exprés 60s",
+        titulo: "Titular en 3 palabras",
+        cupon: "✍️ PRUEBA 60S: RESUME NUESTRA PAREJA EN EXACTAMENTE 3 PALABRAS",
+        texto: "Ni dos, ni cuatro. Escríbelas en el confesionario y mándamelas ahora mismo.",
         espejo: false
       },
       30: {
         tipo: "🪞 Pregunta Espejo",
-        titulo: "Deseo para el año nuevo",
+        titulo: "Próxima temporada",
         cupon: "🪞 PREGUNTA ESPEJO: ¿QUÉ PLAN CREES QUE TENGO MÁS GANAS DE HACER CONTIGO EN 2027?",
-        texto: "Adivina cuál es mi prioridad #1 para compartir juntos este próximo año.",
+        texto: "Adivina cuál es mi deseo #1 para compartir juntos en los próximos meses.",
         espejo: true
       },
       31: {
-        tipo: "🥂 Fin de Año",
-        titulo: "Último día del año",
-        cupon: "🎆 VALE POR EL PRIMER BESO DEL AÑO Y UN DESEO COMPARTIDO",
-        texto: "Cerramos diciembre listos para estrenar los próximos 11 meses de aventuras. Gracias por cada día a mi lado.",
+        tipo: "🎆 Gran Gala Fin de Año",
+        titulo: "Ceremonia de cambio de año",
+        cupon: "🎆 SOBRE DORADO: PRIMER BESO DEL AÑO Y DESEO COMPARTIDO PARA 2027",
+        texto: "Cerramos el primer mes de emisión listos para estrenar enero. Gracias por ser mi mejor alianza.",
         espejo: false
       }
     };
 
-    // ESTADO PERSISTENTE EN EL DISPOSITIVO
+    // GUION INICIAL DE ENERO 2027
+    const RETOS_ENERO = {
+      1: {
+        tipo: "🥂 Gala Año Nuevo",
+        titulo: "Estreno de Enero en La Villa",
+        cupon: "🎫 VALE POR UN DESAYUNO ESPECIAL SIN MIRAR EL RELOJ",
+        texto: "Arrancamos enero con energía renovada y ganas de seguir sumando momentos juntos.",
+        espejo: false
+      },
+      2: {
+        tipo: "⏱️ Prueba Exprés 60s",
+        titulo: "Primer deseo del año",
+        cupon: "⏱️ PRUEBA 60S: DIME UN SITIO NUEVO AL QUE QUIERAS IR ESTE MES",
+        texto: "Puede ser un restaurante, una ruta o una escapada cercana. ¡Apuntado queda!",
+        espejo: false
+      },
+      6: {
+        tipo: "👑 Gala de Reyes",
+        titulo: "Roscón y sorpresa",
+        cupon: "👑 SOBRE REAL: TÚ ELIGES EL PLAN DE TARDE DE HOY",
+        texto: "Hoy la corona de la Villa es tuya. Tú mandas en el plan del día.",
+        espejo: false
+      }
+    };
+
+    // ESTADO PERSISTENTE
     const inicialesCompletados = Array.from({ length: 16 }, (_, i) => `2026-11-${i + 1}`);
-    let estado = JSON.parse(localStorage.getItem("app_pareja_365_v2")) || {
+    let estado = JSON.parse(localStorage.getItem("villa_pareja_v1")) || {
       completados: inicialesCompletados,
       abiertos: ["2026-11-17"],
       recuerdos: {},
       propuestas: [],
       portadaImg: null,
-      portadaTexto: "Nuestra aventura · Empezamos el 17 Dic"
+      portadaTexto: "Pareja Oficial · Gala de estreno: 17 Dic"
     };
 
-    let mesSeleccionadoIdx = 0; // Diciembre 2026
+    let mesSeleccionadoIdx = 0; // 0 = Mes actual (Dic 2026), 1 = Mes siguiente (Ene 2027)
     let modoDemo = CONFIG.modoDemo;
-    let diaActivoClave = null;
 
     function guardar() {
-      localStorage.setItem("app_pareja_365_v2", JSON.stringify(estado));
+      localStorage.setItem("villa_pareja_v1", JSON.stringify(estado));
       actualizarCabecera();
     }
 
@@ -774,11 +859,14 @@
       }
       document.getElementById("texto-portada").innerText = estado.portadaTexto;
 
-      const compDic = estado.completados.filter(k => k.startsWith("2026-11-")).length;
-      document.getElementById("texto-contador").innerText = `${compDic} / 31 (Dic)`;
-      document.getElementById("barra-progreso").style.width = `${Math.min(100, Math.round((compDic / 31) * 100))}%`;
+      const mesActualObj = MESES_ACTIVOS[mesSeleccionadoIdx];
+      const prefijo = `${mesActualObj.anio}-${mesActualObj.mesIndex}-`;
+      const compMes = estado.completados.filter(k => k.startsWith(prefijo)).length;
 
-      document.getElementById("btn-modo").innerText = modoDemo ? "🔓 Modo Demo" : "🔒 Modo Real";
+      document.getElementById("texto-contador").innerText = `${compMes} / ${mesActualObj.dias} (${mesActualObj.nombre.split(" ")[0]})`;
+      document.getElementById("barra-progreso").style.width = `${Math.min(100, Math.round((compMes / mesActualObj.dias) * 100))}%`;
+
+      document.getElementById("btn-modo").innerText = modoDemo ? "🔓 Modo Ensayo" : "🔒 Modo Real";
     }
 
     function alternarModo() {
@@ -799,7 +887,7 @@
     }
 
     function editarPiePortada() {
-      const nuevo = prompt("Escribe una frase para vuestra foto de portada:", estado.portadaTexto);
+      const nuevo = prompt("Edita el rótulo de vuestra pareja en pantalla:", estado.portadaTexto);
       if (nuevo && nuevo.trim()) {
         estado.portadaTexto = nuevo.trim();
         guardar();
@@ -808,8 +896,9 @@
 
     function renderizarSelectorMeses() {
       const cont = document.getElementById("lista-meses");
-      cont.innerHTML = MESES.map((m, idx) => `
-        <button class="mes-chip ${idx === mesSeleccionadoIdx ? 'activo' : ''}" onclick="seleccionarMes(${idx})">
+      cont.innerHTML = MESES_ACTIVOS.map((m, idx) => `
+        <button class="mes-tab ${idx === mesSeleccionadoIdx ? 'activo' : ''}" onclick="seleccionarMes(${idx})">
+          <small>${m.etiqueta}</small>
           ${m.nombre}
         </button>
       `).join("");
@@ -818,6 +907,7 @@
     function seleccionarMes(idx) {
       mesSeleccionadoIdx = idx;
       renderizarSelectorMeses();
+      actualizarCabecera();
       renderizarMes();
     }
 
@@ -830,13 +920,12 @@
     }
 
     function renderizarMes() {
-      const mesObj = MESES[mesSeleccionadoIdx];
-      document.getElementById("titulo-mes-actual").innerText = mesObj.titulo;
+      const mesObj = MESES_ACTIVOS[mesSeleccionadoIdx];
+      document.getElementById("titulo-mes-actual").innerText = mesObj.nombre;
 
       const grid = document.getElementById("grid-dias-mes");
       grid.innerHTML = "";
 
-      // Alinear día 1 al calendario real (Lunes = 0 ... Domingo = 6)
       const primerDiaSemana = new Date(mesObj.anio, mesObj.mesIndex, 1).getDay();
       const huecosInicio = (primerDiaSemana + 6) % 7;
 
@@ -855,7 +944,7 @@
         const celda = document.createElement("div");
         celda.className = `celda ${!desbloqueado ? 'bloqueado' : ''} ${completado ? 'completado' : ''} ${esArranque ? 'hoy' : ''}`;
 
-        let icono = "🎁";
+        let icono = "✉️";
         if (!desbloqueado) icono = "🔒";
         else if (completado) icono = "✅";
         else if (esArranque) icono = "⭐";
@@ -864,7 +953,7 @@
 
         celda.onclick = () => {
           if (!desbloqueado) {
-            alert(`Este regalo se abrirá el ${d} de ${mesObj.titulo}. ¡Un poco de paciencia!`);
+            alert(`¡Alto ahí, concursante! Esta gala se emite el ${d} de ${mesObj.nombre}.`);
             return;
           }
           abrirDetalleDia(mesObj, d, clave);
@@ -878,26 +967,28 @@
       if (mesObj.mesIndex === 11 && RETOS_DICIEMBRE[diaNum]) {
         return RETOS_DICIEMBRE[diaNum];
       }
+      if (mesObj.mesIndex === 0 && RETOS_ENERO[diaNum]) {
+        return RETOS_ENERO[diaNum];
+      }
       if (mesObj.mesIndex === 11 && diaNum < CONFIG.diaArranque) {
         return {
-          tipo: "✅ Etapa previa completada",
-          titulo: `Día ${diaNum} de Diciembre`,
-          cupon: "🎫 DÍA SUPERADO JUNTOS ANTES DEL ARRANQUE DEL 17 DE DICIEMBRE",
-          texto: "Este día ya forma parte de vuestro camino recorrido este mes.",
+          tipo: "✅ Fase previa superada",
+          titulo: `Gala previa · ${diaNum} de Diciembre`,
+          cupon: "🎫 PRUEBA SUPERADA ANTES DE LA GALA DE ESTRENO DEL 17 DE DICIEMBRE",
+          texto: "Este día ya forma parte de vuestro historial invicto en La Villa.",
           espejo: false
         };
       }
       return {
-        tipo: "🎁 Sorpresa del Calendario",
-        titulo: `${diaNum} de ${mesObj.titulo}`,
-        cupon: "🎫 VALE POR UN PLAN IMPROVISADO O UN DETALLE ESPECIAL HOY",
-        texto: "Añade vuestra foto del día y guarda un recuerdo de este momento en el álbum.",
+        tipo: "🔥 Prueba de La Villa",
+        titulo: `Gala del ${diaNum} de ${mesObj.nombre}`,
+        cupon: "🎫 SOBRE DORADO: VALE POR UNA CITA IMPROVISADA O UN CAPRICHO COMPARTIDO HOY",
+        texto: "Superad el reto del día y dejad constancia con una foto o nota en el Confesionario.",
         espejo: false
       };
     }
 
     function abrirDetalleDia(mesObj, diaNum, clave) {
-      diaActivoClave = clave;
       document.getElementById("vista-calendario").classList.remove("activa");
       document.getElementById("vista-detalle").classList.add("activa");
 
@@ -907,9 +998,9 @@
       if (!estado.abiertos.includes(clave)) {
         cont.innerHTML = `
           <div class="sobre-cerrado" onclick="desprecintarSobre('${clave}', ${mesObj.mesIndex}, ${diaNum})">
-            <div style="font-size:3.6rem; margin-bottom:10px;">🎁</div>
-            <h2>${diaNum} de ${mesObj.titulo}</h2>
-            <p style="margin-top:8px; color:#cbd5e1;">Toca el sobre para descubrir tu cupón y reto de hoy</p>
+            <div style="font-size:3.6rem; margin-bottom:10px;">✉️</div>
+            <h2>Sobre del ${diaNum} de ${mesObj.nombre}</h2>
+            <p style="margin-top:8px; color:#fde68a;">Toca para desprecintar el sobre y entrar en la cita de hoy</p>
           </div>
         `;
         return;
@@ -924,26 +1015,26 @@
           <h2>${info.titulo}</h2>
 
           <div class="cupon-ticket">
-            <div class="cupon-header">🎫 Cupón / Recompensa Clave</div>
+            <div class="cupon-header">🎫 Sobre Dorado · Privilegio / Reto Clave</div>
             <div class="cupon-valor">${info.cupon}</div>
           </div>
 
           <p class="descripcion-dia">${info.texto}</p>
 
           <div class="recuerdo-box">
-            <label>${info.espejo ? "🪞 Tu respuesta espejo y foto del momento:" : "📸 Foto y recuerdo para vuestro álbum:"}</label>
-            <textarea id="nota-dia" rows="2" placeholder="Escribe vuestra respuesta o anécdota..." oninput="guardarTextoDia('${clave}', this.value)">${rec.texto || ""}</textarea>
+            <label>${info.espejo ? "🎙️ Confesionario (Tu respuesta espejo y foto):" : "🎙️ Confesionario (Foto y crónica de la prueba):"}</label>
+            <textarea id="nota-dia" rows="2" placeholder="Escribe aquí tu confesión o respuesta..." oninput="guardarTextoDia('${clave}', this.value)">${rec.texto || ""}</textarea>
 
             <img id="preview-foto-dia" class="foto-dia-preview" src="${rec.foto || ""}" style="${rec.foto ? 'display:block' : ''}" />
 
             <button class="btn-foto-subir" onclick="document.getElementById('input-foto-dia').click()">
-              📷 ${rec.foto ? "Cambiar foto" : "+ Añadir foto al recuerdo"}
+              📷 ${rec.foto ? "Cambiar foto de la gala" : "+ Subir foto al Confesionario"}
             </button>
             <input type="file" id="input-foto-dia" accept="image/*" style="display:none" onchange="subirFotoDia(event, '${clave}')" />
           </div>
 
-          <button class="btn-accion ${completado ? 'btn-verde' : 'btn-slate'}" onclick="toggleCompletado('${clave}', ${mesObj.mesIndex}, ${diaNum})">
-            ${completado ? "✅ ¡Reto Completado!" : "Marcar reto como completado"}
+          <button class="btn-accion ${completado ? 'btn-verde' : 'btn-gala'}" onclick="toggleCompletado('${clave}', ${mesObj.mesIndex}, ${diaNum})">
+            ${completado ? "✅ ¡Prueba Superada en La Villa!" : "🔥 Marcar prueba como superada"}
           </button>
         </div>
       `;
@@ -952,7 +1043,7 @@
     function desprecintarSobre(clave, mesIndex, diaNum) {
       estado.abiertos.push(clave);
       guardar();
-      const mesObj = MESES.find(m => m.mesIndex === mesIndex);
+      const mesObj = MESES_ACTIVOS.find(m => m.mesIndex === mesIndex);
       abrirDetalleDia(mesObj, diaNum, clave);
     }
 
@@ -984,7 +1075,7 @@
         estado.completados.push(clave);
       }
       guardar();
-      const mesObj = MESES.find(m => m.mesIndex === mesIndex);
+      const mesObj = MESES_ACTIVOS.find(m => m.mesIndex === mesIndex);
       abrirDetalleDia(mesObj, diaNum, clave);
     }
 
@@ -994,7 +1085,7 @@
       renderizarMes();
     }
 
-    // PROPONER RETOS
+    // GIROS DE GUIÓN / RETOS PROPUESTOS
     function abrirModalProponer() {
       document.getElementById("modal-proponer").classList.add("abierto");
     }
@@ -1011,13 +1102,13 @@
       const texto = document.getElementById("prop-texto").value.trim();
 
       if (!titulo && !texto) {
-        alert("Escribe al menos un título o detalle para el reto.");
+        alert("Escribe al menos un titular o instrucción para el giro de guion.");
         return;
       }
 
       estado.propuestas.unshift({
         tipo,
-        titulo: titulo || "Reto propuesto",
+        titulo: titulo || "Giro de guion",
         texto,
         fecha: new Date().toLocaleDateString("es-ES")
       });
@@ -1028,7 +1119,7 @@
       document.getElementById("modal-proponer").classList.remove("abierto");
 
       if (enviarWhatsApp) {
-        const msg = encodeURIComponent(`🎁 *Nuevo reto para nuestro calendario*\n${tipo}\n*${titulo}*\n${texto}`);
+        const msg = encodeURIComponent(`🎬 *¡GIRO DE GUIÓN EN LA VILLA!*\n${tipo}\n*${titulo}*\n${texto}`);
         window.open(`https://wa.me/?text=${msg}`, "_blank");
       } else {
         cambiarPestana("album");
@@ -1040,31 +1131,31 @@
       let html = "";
 
       if (estado.propuestas.length > 0) {
-        html += `<h4 style="margin-bottom:8px; color:var(--amber-500);">✨ Retos y preguntas propuestos</h4>`;
+        html += `<h4 style="margin-bottom:8px; color:#fbbf24;">🎬 Giros de guion lanzados</h4>`;
         html += estado.propuestas.map(p => `
-          <div class="album-item" style="border-left:4px solid var(--amber-500);">
-            <small style="font-weight:700; color:var(--slate-500);">${p.tipo} · ${p.fecha}</small>
-            <h4 style="margin:4px 0;">${p.titulo}</h4>
-            <p style="font-size:0.88rem; color:var(--slate-700);">${p.texto}</p>
+          <div class="album-item" style="border-left:4px solid var(--gold);">
+            <small style="font-weight:700; color:var(--text-muted);">${p.tipo} · ${p.fecha}</small>
+            <h4 style="margin:4px 0; color:var(--text-main);">${p.titulo}</h4>
+            <p style="font-size:0.88rem; color:#cbd5e1;">${p.texto}</p>
           </div>
         `).join("");
       }
 
       const clavesConRecuerdo = Object.keys(estado.recuerdos).filter(k => estado.recuerdos[k].texto || estado.recuerdos[k].foto);
-      html += `<h4 style="margin:14px 0 8px;">📸 Recuerdos guardados del calendario</h4>`;
+      html += `<h4 style="margin:14px 0 8px; color:#fda4af;">🎙️ Archivo del Confesionario</h4>`;
 
       if (clavesConRecuerdo.length === 0) {
-        html += `<p style="font-size:0.86rem; color:var(--slate-500);">Aún no habéis subido fotos o notas en los días abiertos.</p>`;
+        html += `<p style="font-size:0.86rem; color:var(--text-muted);">Aún no hay confesiones ni fotos subidas en las galas abiertas.</p>`;
       } else {
         html += clavesConRecuerdo.map(k => {
           const [anio, mesIdx, dia] = k.split("-");
-          const mesNombre = MESES.find(m => m.mesIndex == mesIdx)?.titulo || "";
+          const mesNombre = MESES_ACTIVOS.find(m => m.mesIndex == mesIdx)?.nombre || "";
           const r = estado.recuerdos[k];
           return `
             <div class="album-item">
-              <small style="font-weight:700; color:var(--emerald-600);">${dia} de ${mesNombre}</small>
-              ${r.texto ? `<p style="margin-top:6px; font-size:0.9rem;">"${r.texto}"</p>` : ""}
-              ${r.foto ? `<img src="${r.foto}" alt="Recuerdo" />` : ""}
+              <small style="font-weight:700; color:#6ee7b7;">Gala del ${dia} de ${mesNombre}</small>
+              ${r.texto ? `<p style="margin-top:6px; font-size:0.9rem; color:#f8fafc;">"${r.texto}"</p>` : ""}
+              ${r.foto ? `<img src="${r.foto}" alt="Confesionario" />` : ""}
             </div>
           `;
         }).join("");
@@ -1092,7 +1183,7 @@
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(estado));
       const a = document.createElement("a");
       a.href = dataStr;
-      a.download = "recuerdos_365_contigo.json";
+      a.download = "confesionario_villa_pareja.json";
       a.click();
     }
 
