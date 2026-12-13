@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0f19" />
-  <title>La Villa: 365 Días Contigo</title>
+  <meta name="theme-color" content="#0c4a6e" />
+  <title>La Villa del Paraíso: 365 Días Contigo</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #131929;
-      --surface-elevated: #1c2438;
-      --border-subtle: rgba(255, 255, 255, 0.09);
+      --surface-glass: rgba(15, 23, 42, 0.78);
+      --surface-card: rgba(15, 23, 42, 0.84);
+      --surface-elevated: rgba(30, 41, 59, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.16);
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --text-muted: #cbd5e1;
       --gold: #f59e0b;
-      --gold-light: #fef3c7;
-      --gold-glow: rgba(245, 158, 11, 0.25);
+      --gold-glow: rgba(245, 158, 11, 0.35);
       --coral: #f43f5e;
-      --coral-glow: rgba(244, 63, 94, 0.28);
+      --coral-glow: rgba(244, 63, 94, 0.35);
       --emerald: #10b981;
-      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-bg: rgba(16, 185, 129, 0.22);
       --radius: 22px;
     }
 
@@ -33,29 +32,145 @@
     }
 
     body {
-      background: var(--bg);
       color: var(--text-main);
       padding-bottom: 94px;
+      min-height: 100vh;
+      background: #0284c7;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    /* CABECERA ESTILO PLATÓ / VILLA NOCTURNA */
+    /* ESCENARIO DE FONDO: CIELO, NUBES, MAR TURQUESA Y PALMERAS */
+    .paradise-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        #38bdf8 0%,
+        #7dd3fc 28%,
+        #bae6fd 46%,
+        #fef3c7 52%,
+        #2dd4bf 54%,
+        #0284c7 76%,
+        #0369a1 100%
+      );
+      overflow: hidden;
+    }
+
+    /* Sol cálido de atardecer en el horizonte */
+    .paradise-sun {
+      position: absolute;
+      top: 39%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 249, 195, 0.95) 0%, rgba(253, 224, 71, 0.45) 45%, transparent 72%);
+    }
+
+    /* Nubes flotantes */
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 50px;
+      filter: blur(1px);
+      animation: drift 45s linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .c1 { width: 130px; height: 38px; top: 8%; left: -140px; animation-duration: 52s; }
+    .c1::before { width: 55px; height: 55px; top: -26px; left: 20px; }
+    .c1::after { width: 42px; height: 42px; top: -18px; left: 64px; }
+
+    .c2 { width: 160px; height: 44px; top: 19%; left: -180px; opacity: 0.72; animation-duration: 68s; animation-delay: -18s; }
+    .c2::before { width: 68px; height: 68px; top: -32px; left: 26px; }
+    .c2::after { width: 50px; height: 50px; top: -22px; left: 82px; }
+
+    .c3 { width: 110px; height: 32px; top: 30%; left: -120px; opacity: 0.65; animation-duration: 42s; animation-delay: -9s; }
+    .c3::before { width: 46px; height: 46px; top: -20px; left: 16px; }
+    .c3::after { width: 36px; height: 36px; top: -14px; left: 52px; }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 240px)); }
+    }
+
+    /* Olas suaves del mar */
+    .sea-waves {
+      position: absolute;
+      top: 53%;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        repeating-radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.16) 0px, rgba(255, 255, 255, 0.16) 2px, transparent 3px, transparent 22px);
+      animation: waveShimmer 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveShimmer {
+      from { transform: scaleY(1) translateY(0); opacity: 0.55; }
+      to { transform: scaleY(1.06) translateY(4px); opacity: 0.85; }
+    }
+
+    /* Palmeras laterales SVG */
+    .palm-left {
+      position: absolute;
+      bottom: 64px;
+      left: -18px;
+      width: 175px;
+      height: 230px;
+      opacity: 0.9;
+      transform-origin: bottom left;
+      animation: swayLeft 6s ease-in-out infinite alternate;
+    }
+
+    .palm-right {
+      position: absolute;
+      bottom: 64px;
+      right: -18px;
+      width: 175px;
+      height: 230px;
+      opacity: 0.9;
+      transform-origin: bottom right;
+      animation: swayRight 6.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes swayLeft {
+      from { transform: rotate(-1.5deg); }
+      to { transform: rotate(2.5deg); }
+    }
+    @keyframes swayRight {
+      from { transform: rotate(1.5deg); }
+      to { transform: rotate(-2.5deg); }
+    }
+
+    /* CABECERA ESTILO VILLA PARAÍSO */
     header {
-      background: radial-gradient(circle at top right, #2a1736 0%, #131929 55%, #0b0f19 100%);
-      padding: 18px 18px 22px;
+      background: linear-gradient(180deg, rgba(12, 74, 110, 0.82) 0%, rgba(15, 23, 42, 0.88) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 16px 18px 20px;
       border-bottom: 1px solid var(--border-subtle);
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(3, 105, 161, 0.35);
     }
 
     .reality-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(244, 63, 94, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #fda4af;
-      font-size: 0.68rem;
+      background: rgba(244, 63, 94, 0.24);
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      color: #ffe4e6;
+      font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -67,9 +182,9 @@
     .live-dot {
       width: 7px;
       height: 7px;
-      background: var(--coral);
+      background: #fb7185;
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--coral);
+      box-shadow: 0 0 8px #fb7185;
       animation: pulse 1.6s infinite;
     }
 
@@ -82,11 +197,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .top-bar h1 {
-      font-size: 1.28rem;
+      font-size: 1.24rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       background: linear-gradient(90deg, #ffffff, #fde68a);
@@ -96,34 +211,34 @@
 
     .header-actions {
       display: flex;
-      gap: 7px;
+      gap: 6px;
     }
 
     .pill-btn {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.14);
       color: var(--text-main);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 6px 10px;
       border-radius: 20px;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    /* MARCO FOTO CONCURSANTES / PAREJA */
+    /* MARCO FOTO CONCURSANTES */
     .foto-pareja-card {
       position: relative;
-      height: 162px;
+      height: 158px;
       border-radius: 18px;
       overflow: hidden;
-      background: linear-gradient(135deg, #1e253a, #111625);
-      border: 1px dashed rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.55), rgba(15, 23, 42, 0.75));
+      border: 1.5px dashed rgba(253, 224, 71, 0.65);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .foto-pareja-card img {
@@ -140,13 +255,13 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(11, 15, 25, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(253, 224, 71, 0.35);
       padding: 3px 9px;
       border-radius: 8px;
-      font-size: 0.66rem;
-      font-weight: 700;
+      font-size: 0.65rem;
+      font-weight: 800;
       letter-spacing: 0.06em;
       color: #fde68a;
     }
@@ -168,7 +283,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(transparent, rgba(11, 15, 25, 0.92));
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.92));
       padding: 18px 12px 8px;
       display: flex;
       justify-content: space-between;
@@ -180,8 +295,8 @@
 
     /* PANEL DE CEREMONIA / PROGRESO */
     .progreso-panel {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 14px;
       padding: 10px 14px;
     }
@@ -197,14 +312,14 @@
 
     .barra-bg {
       height: 7px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.18);
       border-radius: 10px;
       overflow: hidden;
     }
 
     .barra-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--coral), var(--gold));
+      background: linear-gradient(90deg, #fb7185, #fbbf24);
       width: 0%;
       transition: width 0.4s ease;
     }
@@ -230,7 +345,9 @@
     .mes-tab {
       padding: 11px 12px;
       border-radius: 16px;
-      background: var(--surface);
+      background: var(--surface-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1.5px solid var(--border-subtle);
       color: var(--text-muted);
       font-size: 0.84rem;
@@ -242,27 +359,29 @@
 
     .mes-tab small {
       display: block;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      opacity: 0.75;
+      opacity: 0.85;
       margin-bottom: 2px;
     }
 
     .mes-tab.activo {
-      background: linear-gradient(135deg, #271a38, #1c2438);
+      background: linear-gradient(135deg, rgba(12, 74, 110, 0.9), rgba(15, 23, 42, 0.92));
       border-color: var(--gold);
       color: #ffffff;
-      box-shadow: 0 4px 16px var(--gold-glow);
+      box-shadow: 0 6px 18px var(--gold-glow);
     }
 
     /* CALENDARIO DE GALAS Y CITAS */
     .calendario-card {
-      background: var(--surface);
+      background: var(--surface-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 28px rgba(3, 105, 161, 0.3);
     }
 
     .cabecera-mes {
@@ -283,7 +402,7 @@
       text-align: center;
       font-size: 0.7rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: #bae6fd;
       margin-bottom: 8px;
     }
 
@@ -297,7 +416,7 @@
       aspect-ratio: 1;
       border-radius: 12px;
       background: var(--surface-elevated);
-      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -316,21 +435,21 @@
 
     .celda.completado {
       background: var(--emerald-bg);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
     }
 
     .celda.hoy {
-      background: linear-gradient(145deg, rgba(245, 158, 11, 0.22), rgba(244, 63, 94, 0.22));
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.32), rgba(244, 63, 94, 0.28));
       border: 2px solid var(--gold);
-      color: #fde68a;
+      color: #fef08a;
       box-shadow: 0 0 14px var(--gold-glow);
     }
 
     .celda.bloqueado {
-      background: rgba(255, 255, 255, 0.02);
-      border-color: rgba(255, 255, 255, 0.04);
-      color: #475569;
+      background: rgba(15, 23, 42, 0.45);
+      border-color: rgba(255, 255, 255, 0.06);
+      color: #64748b;
       cursor: not-allowed;
     }
 
@@ -339,14 +458,16 @@
       margin-top: 1px;
     }
 
-    /* BOTÓN GIRO DE GUIÓN / PROPONER RETO */
+    /* BOTÓN GIRO DE GUIÓN */
     .btn-proponer-banner {
       width: 100%;
       margin-top: 14px;
       padding: 14px;
       border-radius: 16px;
       border: 1.5px dashed var(--gold);
-      background: rgba(245, 158, 11, 0.1);
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #fde68a;
       font-weight: 700;
       font-size: 0.88rem;
@@ -359,11 +480,14 @@
 
     /* VISTA DETALLE DE CITA / GALA */
     .volver-btn {
-      background: none;
-      border: none;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 14px;
       color: #fde68a;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       margin-bottom: 12px;
       cursor: pointer;
       display: inline-flex;
@@ -372,18 +496,21 @@
     }
 
     .sobre-cerrado {
-      background: linear-gradient(145deg, #271a38, #131929);
-      border: 1.5px solid var(--gold);
+      background: linear-gradient(145deg, rgba(12, 74, 110, 0.9), rgba(15, 23, 42, 0.94));
+      backdrop-filter: blur(14px);
+      border: 2px solid var(--gold);
       color: white;
       border-radius: 24px;
       padding: 46px 24px;
       text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
       cursor: pointer;
     }
 
     .tarjeta-abierta {
-      background: var(--surface);
+      background: var(--surface-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-subtle);
       border-radius: 24px;
       padding: 22px;
@@ -392,9 +519,9 @@
 
     .badge-tipo {
       display: inline-block;
-      background: rgba(244, 63, 94, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      color: #fda4af;
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(253, 164, 175, 0.4);
+      color: #ffe4e6;
       font-size: 0.74rem;
       font-weight: 800;
       padding: 5px 12px;
@@ -440,7 +567,7 @@
     .descripcion-dia {
       font-size: 0.96rem;
       line-height: 1.58;
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin-bottom: 18px;
     }
 
@@ -463,11 +590,11 @@
 
     textarea, input[type="text"], select {
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 0.9rem;
-      background: #0b0f19;
+      background: rgba(15, 23, 42, 0.85);
       color: var(--text-main);
       outline: none;
     }
@@ -483,8 +610,8 @@
 
     .btn-foto-subir {
       margin-top: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: var(--text-main);
       padding: 9px 12px;
       border-radius: 10px;
@@ -509,8 +636,18 @@
     .btn-verde { background: var(--emerald); color: #064e3b; }
 
     /* CONFESIONARIO / ÁLBUM */
+    .confesionario-header-box {
+      background: var(--surface-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
     .album-item {
-      background: var(--surface);
+      background: var(--surface-card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 14px;
@@ -528,7 +665,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -536,8 +673,8 @@
     }
     .modal-bg.abierto { display: flex; }
     .modal-sheet {
-      background: var(--surface);
-      border-top: 1px solid var(--gold);
+      background: #0f172a;
+      border-top: 2px solid var(--gold);
       width: 100%;
       max-width: 520px;
       border-top-left-radius: 26px;
@@ -549,7 +686,9 @@
     nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: #101524;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-around;
@@ -574,9 +713,42 @@
 </head>
 <body>
 
+  <!-- FONDO DE PARAÍSO: CIELO, NUBES, MAR Y PALMERAS -->
+  <div class="paradise-bg" aria-hidden="true">
+    <div class="paradise-sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="sea-waves"></div>
+
+    <!-- Palmera izquierda -->
+    <svg class="palm-left" viewBox="0 0 200 260" fill="none">
+      <path d="M18 260 C32 190, 48 135, 76 82" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+      <path d="M76 82 C42 62, 16 74, 2 98 C24 88, 48 84, 76 82 Z" fill="#064e3b"/>
+      <path d="M76 82 C48 42, 18 36, -6 52 C22 50, 48 62, 76 82 Z" fill="#047857"/>
+      <path d="M76 82 C72 36, 48 14, 22 14 C44 26, 62 48, 76 82 Z" fill="#065f46"/>
+      <path d="M76 82 C102 42, 134 38, 162 56 C134 52, 106 62, 76 82 Z" fill="#047857"/>
+      <path d="M76 82 C112 68, 142 82, 164 108 C136 94, 108 86, 76 82 Z" fill="#064e3b"/>
+      <circle cx="72" cy="90" r="6" fill="#451a03"/>
+      <circle cx="82" cy="92" r="6" fill="#451a03"/>
+    </svg>
+
+    <!-- Palmera derecha -->
+    <svg class="palm-right" viewBox="0 0 200 260" fill="none">
+      <path d="M182 260 C168 190, 152 135, 124 82" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+      <path d="M124 82 C158 62, 184 74, 198 98 C176 88, 152 84, 124 82 Z" fill="#064e3b"/>
+      <path d="M124 82 C152 42, 182 36, 206 52 C178 50, 152 62, 124 82 Z" fill="#047857"/>
+      <path d="M124 82 C128 36, 152 14, 178 14 C156 26, 138 48, 124 82 Z" fill="#065f46"/>
+      <path d="M124 82 C98 42, 66 38, 38 56 C66 52, 94 62, 124 82 Z" fill="#047857"/>
+      <path d="M124 82 C88 68, 58 82, 36 108 C64 94, 92 86, 124 82 Z" fill="#064e3b"/>
+      <circle cx="128" cy="90" r="6" fill="#451a03"/>
+      <circle cx="118" cy="92" r="6" fill="#451a03"/>
+    </svg>
+  </div>
+
   <header>
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <div class="reality-tag"><span class="live-dot"></span> TEMPORADA 26/27 · VILLA DE PAREJA</div>
+      <div class="reality-tag"><span class="live-dot"></span> ISLA DEL PARAÍSO · EDICIÓN PAREJA</div>
       <div class="header-actions">
         <button class="pill-btn" id="btn-modo" onclick="alternarModo()">🔒 Modo Real</button>
         <button class="pill-btn" onclick="exportarCopia()" title="Guardar copia del confesionario">🔄 Copia</button>
@@ -584,17 +756,17 @@
     </div>
 
     <div class="top-bar">
-      <h1>La Villa: 365 Días Contigo</h1>
+      <h1>🌴 La Villa: 365 Días Contigo</h1>
     </div>
 
     <!-- Foto de pareja estilo concursantes -->
     <div class="foto-pareja-card" id="marco-portada" onclick="document.getElementById('input-portada').click()">
-      <span class="foto-sello-cam">🎥 CAM 01 · PAREJA TITULAR</span>
+      <span class="foto-sello-cam">🎥 CAM 01 · PAREJA EN LA ISLA</span>
       <img id="img-portada" alt="Nuestra foto" />
       <div class="foto-placeholder">
         <span>📸</span>
         <strong style="color:#f8fafc;">Toca para subir vuestra foto oficial de pareja</strong>
-        <div style="font-size:0.74rem;">Personaliza la portada de vuestra edición</div>
+        <div style="font-size:0.74rem;">Personaliza la portada de vuestro reality</div>
       </div>
       <div class="foto-caption-bar">
         <span id="texto-portada">Pareja Oficial · Gala de estreno: 17 Dic</span>
@@ -603,7 +775,7 @@
     </div>
     <input type="file" id="input-portada" accept="image/*" style="display:none" onchange="subirFotoPortada(event)" />
 
-    <!-- Marcador de Pruebas / Ceremonia -->
+    <!-- Marcador de Pruebas -->
     <div class="progreso-panel">
       <div class="progreso-texto">
         <span>🔥 Pruebas de pareja superadas</span>
@@ -646,8 +818,10 @@
 
     <!-- VISTA 3: CONFESIONARIO Y ÁLBUM -->
     <section id="vista-album" class="vista">
-      <h3 style="margin-bottom:4px;">🎙️ Confesionario & Álbum</h3>
-      <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">Vuestras confesiones, respuestas espejo, fotos y giros de guion.</p>
+      <div class="confesionario-header-box">
+        <h3 style="margin-bottom:4px;">🎙️ Confesionario & Álbum</h3>
+        <p style="font-size:0.83rem; color:var(--text-muted);">Vuestras confesiones, respuestas espejo, fotos y giros de guion en la isla.</p>
+      </div>
       <div id="contenedor-album"></div>
     </section>
   </main>
@@ -655,7 +829,7 @@
   <!-- MODAL GIRO DE GUIÓN -->
   <div class="modal-bg" id="modal-proponer" onclick="cerrarModalProponer(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 style="margin-bottom:12px; color:#fde68a;">🎬 Nuevo giro de guion en la Villa</h3>
+      <h3 style="margin-bottom:12px; color:#fde68a;">🎬 Nuevo giro de guion en La Villa</h3>
       <div style="margin-bottom:10px;">
         <label style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Tipo de dinámica</label>
         <select id="prop-tipo">
@@ -675,14 +849,14 @@
       <button class="btn-accion btn-gala" onclick="guardarPropuesta(true)" style="margin-bottom:8px;">
         📲 Guardar y lanzar por WhatsApp
       </button>
-      <button class="btn-accion" style="background:rgba(255,255,255,0.08); color:var(--text-main);" onclick="guardarPropuesta(false)">
+      <button class="btn-accion" style="background:rgba(255,255,255,0.1); color:var(--text-main);" onclick="guardarPropuesta(false)">
         Guardar solo en el Confesionario
       </button>
     </div>
   </div>
 
   <nav>
-    <button class="nav-item activo" id="nav-cal" onclick="cambiarPestana('calendario')"><span>🔥</span>La Villa (Galas)</button>
+    <button class="nav-item activo" id="nav-cal" onclick="cambiarPestana('calendario')"><span>🌴</span>La Villa (Galas)</button>
     <button class="nav-item" id="nav-alb" onclick="cambiarPestana('album')"><span>🎙️</span>Confesionario</button>
   </nav>
 
@@ -702,10 +876,10 @@
     // GUION DE GALAS DE DICIEMBRE (17 AL 31)
     const RETOS_DICIEMBRE = {
       17: {
-        tipo: "🎬 Gala 1 · Estreno Oficial",
+        tipo: "🎬 Gala 1 · Estreno en el Paraíso",
         titulo: "Bienvenidos a La Villa",
         cupon: "🎫 SOBRE DORADO: VALE POR UN ABRAZO LARGO SIN PRISAS Y EL PRIMER DESEO DE TEMPORADA",
-        texto: "Arranca oficialmente nuestra edición de pareja. Cada día tendréis un sobre con una prueba rápida, una pregunta de confesionario o un privilegio canjeable. ¿Listos para superar la temporada sin nominaciones?",
+        texto: "Arranca oficialmente nuestra edición en el paraíso. Cada día tendréis un sobre con una prueba rápida, una pregunta de confesionario o un privilegio canjeable. ¿Listos para superar la temporada sin nominaciones?",
         espejo: false
       },
       18: {
@@ -717,7 +891,7 @@
       },
       19: {
         tipo: "🪞 Pregunta Espejo",
-        titulo: "Conexión en La Villa",
+        titulo: "Conexión en la Isla",
         cupon: "🪞 PREGUNTA ESPEJO: ¿QUÉ DESTINO ELEGIRÍA YO PARA ESCAPARNOS MAÑANA MISMO?",
         texto: "Entra al confesionario y escribe qué destino crees que diría yo sin dudar si tuviéramos maletas listas en la puerta. Esta noche comprobamos si hay sintonía.",
         espejo: true
@@ -752,7 +926,7 @@
       },
       24: {
         tipo: "🎄 Gala Especial Nochebuena",
-        titulo: "Brindis de concursantes",
+        titulo: "Brindis bajo las palmeras",
         cupon: "🥂 SOBRE DORADO: BRINDIS PRIVADO Y FOTO OFICIAL DE NOCHEBUENA",
         texto: "En mitad del ruido de las fiestas, robemos dos minutos solo para nosotros y subamos una foto al confesionario.",
         espejo: false
@@ -761,7 +935,7 @@
         tipo: "🎁 Gala de Navidad",
         titulo: "El premio gordo",
         cupon: "🎁 PRIVILEGIO NAVIDEÑO: TÚ ELIGES EL PLAN DE SOBREMESA O PELI DE HOY",
-        texto: "Sin necesidad de envoltorio: compartir otro año contigo sigue siendo el mejor premio de esta edición.",
+        texto: "Sin necesidad de envoltorio: compartir otro año contigo sigue siendo mi mejor premio de esta edición.",
         espejo: false
       },
       26: {
@@ -812,7 +986,7 @@
     const RETOS_ENERO = {
       1: {
         tipo: "🥂 Gala Año Nuevo",
-        titulo: "Estreno de Enero en La Villa",
+        titulo: "Estreno de Enero en el Paraíso",
         cupon: "🎫 VALE POR UN DESAYUNO ESPECIAL SIN MIRAR EL RELOJ",
         texto: "Arrancamos enero con energía renovada y ganas de seguir sumando momentos juntos.",
         espejo: false
@@ -835,7 +1009,7 @@
 
     // ESTADO PERSISTENTE
     const inicialesCompletados = Array.from({ length: 16 }, (_, i) => `2026-11-${i + 1}`);
-    let estado = JSON.parse(localStorage.getItem("villa_pareja_v1")) || {
+    let estado = JSON.parse(localStorage.getItem("villa_paraiso_v1")) || {
       completados: inicialesCompletados,
       abiertos: ["2026-11-17"],
       recuerdos: {},
@@ -848,7 +1022,7 @@
     let modoDemo = CONFIG.modoDemo;
 
     function guardar() {
-      localStorage.setItem("villa_pareja_v1", JSON.stringify(estado));
+      localStorage.setItem("villa_paraiso_v1", JSON.stringify(estado));
       actualizarCabecera();
     }
 
@@ -980,7 +1154,7 @@
         };
       }
       return {
-        tipo: "🔥 Prueba de La Villa",
+        tipo: "🔥 Prueba en el Paraíso",
         titulo: `Gala del ${diaNum} de ${mesObj.nombre}`,
         cupon: "🎫 SOBRE DORADO: VALE POR UNA CITA IMPROVISADA O UN CAPRICHO COMPARTIDO HOY",
         texto: "Superad el reto del día y dejad constancia con una foto o nota en el Confesionario.",
@@ -1085,7 +1259,7 @@
       renderizarMes();
     }
 
-    // GIROS DE GUIÓN / RETOS PROPUESTOS
+    // GIROS DE GUIÓN
     function abrirModalProponer() {
       document.getElementById("modal-proponer").classList.add("abierto");
     }
@@ -1119,7 +1293,7 @@
       document.getElementById("modal-proponer").classList.remove("abierto");
 
       if (enviarWhatsApp) {
-        const msg = encodeURIComponent(`🎬 *¡GIRO DE GUIÓN EN LA VILLA!*\n${tipo}\n*${titulo}*\n${texto}`);
+        const msg = encodeURIComponent(`🌴 *¡GIRO DE GUIÓN EN LA VILLA DEL PARAÍSO!*\n${tipo}\n*${titulo}*\n${texto}`);
         window.open(`https://wa.me/?text=${msg}`, "_blank");
       } else {
         cambiarPestana("album");
@@ -1131,21 +1305,21 @@
       let html = "";
 
       if (estado.propuestas.length > 0) {
-        html += `<h4 style="margin-bottom:8px; color:#fbbf24;">🎬 Giros de guion lanzados</h4>`;
+        html += `<h4 style="margin-bottom:8px; color:#fef08a; text-shadow:0 1px 4px rgba(0,0,0,0.5);">🎬 Giros de guion lanzados</h4>`;
         html += estado.propuestas.map(p => `
           <div class="album-item" style="border-left:4px solid var(--gold);">
             <small style="font-weight:700; color:var(--text-muted);">${p.tipo} · ${p.fecha}</small>
             <h4 style="margin:4px 0; color:var(--text-main);">${p.titulo}</h4>
-            <p style="font-size:0.88rem; color:#cbd5e1;">${p.texto}</p>
+            <p style="font-size:0.88rem; color:#e2e8f0;">${p.texto}</p>
           </div>
         `).join("");
       }
 
       const clavesConRecuerdo = Object.keys(estado.recuerdos).filter(k => estado.recuerdos[k].texto || estado.recuerdos[k].foto);
-      html += `<h4 style="margin:14px 0 8px; color:#fda4af;">🎙️ Archivo del Confesionario</h4>`;
+      html += `<h4 style="margin:14px 0 8px; color:#ffe4e6; text-shadow:0 1px 4px rgba(0,0,0,0.5);">🎙️ Archivo del Confesionario</h4>`;
 
       if (clavesConRecuerdo.length === 0) {
-        html += `<p style="font-size:0.86rem; color:var(--text-muted);">Aún no hay confesiones ni fotos subidas en las galas abiertas.</p>`;
+        html += `<div class="album-item"><p style="font-size:0.86rem; color:var(--text-muted);">Aún no hay confesiones ni fotos subidas en las galas abiertas.</p></div>`;
       } else {
         html += clavesConRecuerdo.map(k => {
           const [anio, mesIdx, dia] = k.split("-");
@@ -1183,7 +1357,7 @@
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(estado));
       const a = document.createElement("a");
       a.href = dataStr;
-      a.download = "confesionario_villa_pareja.json";
+      a.download = "confesionario_villa_paraiso.json";
       a.click();
     }
 
